@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/security/remote-access",
   "sourcePath": "docs/reference/security/remote-access.md",
-  "sourceHash": "sha256:ca9f331d9d8fa8e736bfccf34678ccab1afb3b2f52d0629aaecd2de1eadb2500",
-  "semanticSummaryHash": "sha256:c24f3bf2d0ada24a92bef51db65fdf3cf0cea57693e18bb5ece103a6a9000a8a",
+  "sourceHash": "sha256:a2482d5c7e44505c0703d7cb43ff424ac3a811897850ea9c6a4641b58b119f9d",
+  "semanticSummaryHash": "sha256:d531babe196412b70bfa4cf2521cbac82454953cdd0a1249f36927fe1ab5761a",
   "verdict": "APPROVE",
-  "reviewer": "chi",
-  "notes": "Approved by Chi. Remote-access documentation reviewed end to end after the sidecar resolution fix and the aux-package helper download.",
-  "reviewedAt": "2026-07-31T19:18:39.329Z"
+  "reviewer": "root",
+  "notes": "Independent root review of installed OpenSSL discovery, visible failures, helper pins and platform limits where applicable, and source versus physical-device evidence. Recorded by author only after explicit root approval of current hashes.",
+  "reviewedAt": "2026-11-03T00:36:27.696Z"
 }

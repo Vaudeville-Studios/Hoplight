@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/ui",
   "sourcePath": "docs/reference/ui.md",
-  "sourceHash": "sha256:a0a109c0afd8d6bcb15fff0f3a0d3f53431582bd13c1de0401c0566bd6a3c57c",
-  "semanticSummaryHash": "sha256:085f0572af7ae13ffbef26655662c8f50aa794977f58154f1f055ea95fa9fc29",
+  "sourceHash": "sha256:65ddbf1d6ef259bdd42601f4e67643b3ee1eb679867e41d84291288535b11097",
+  "semanticSummaryHash": "sha256:087354b235284489947814609030c55101668d621604311620f87a3064b9cbbd",
   "verdict": "APPROVE",
-  "reviewer": "codex-gpt-6-hoplight-ui-summary-review-20261019",
-  "notes": "Independent focused review by Codex GPT-6: reread the complete current Library section and the Library JSX, styles, wheel helper, and focused tests. The new summary claim is accurate: an overflowing desktop row has a themed native horizontal scrollbar that can be dragged, wheel and trackpad deltas scroll it horizontally, and the phone breakpoint wraps chips. Author check passed; focused wheel tests passed 3/3.",
-  "reviewedAt": "2026-10-19T20:04:41.901Z"
+  "reviewer": "codex-independent-subagent",
+  "notes": "Independent source review: the current page and Library implementation agree after adding the generic and specialized shelf views. Existing unit tests cover wheel math, damage notice rendering, selection primitives, and size clamping; I read but did not run them or independently observe the live UI. The sendMany follow-count path is source-reviewed, not independently test- or live-proven.",
+  "reviewedAt": "2026-11-29T04:33:46.220Z"
 }

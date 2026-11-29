@@ -1,8 +1,8 @@
 {
-  "generated": "2026-10-19",
+  "generated": "2026-11-29",
   "targetChars": 90000,
   "totalPages": 115,
-  "totalSourceChars": 1060139,
+  "totalSourceChars": 1063481,
   "batches": [
     {
       "id": "batch-001",
@@ -920,7 +920,7 @@
     },
     {
       "id": "batch-012",
-      "sourceChars": 81271,
+      "sourceChars": 83780,
       "pages": [
         {
           "docId": "reference/security/regex-safety",
@@ -934,8 +934,8 @@
           "docId": "reference/security/remote-access",
           "sourcePath": "docs/reference/security/remote-access.md",
           "sidecarPath": "docs/summaries/reference/security/remote-access.json",
-          "sectionCount": 11,
-          "sourceChars": 15036,
+          "sectionCount": 12,
+          "sourceChars": 17545,
           "status": "APPROVED"
         },
         {
@@ -966,7 +966,7 @@
     },
     {
       "id": "batch-013",
-      "sourceChars": 76324,
+      "sourceChars": 77157,
       "pages": [
         {
           "docId": "reference/security/untrusted-content",
@@ -981,7 +981,7 @@
           "sourcePath": "docs/reference/ui.md",
           "sidecarPath": "docs/summaries/reference/ui.json",
           "sectionCount": 22,
-          "sourceChars": 53883,
+          "sourceChars": 54716,
           "status": "APPROVED"
         },
         {

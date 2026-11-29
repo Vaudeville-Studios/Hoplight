@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-19",
+  "generated": "2026-11-29",
   "count": 115,
   "pages": [
     {
@@ -862,9 +862,9 @@
       "docId": "reference/security/remote-access",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "chi",
-      "sourceHash": "sha256:ca9f331d9d8fa8e736bfccf34678ccab1afb3b2f52d0629aaecd2de1eadb2500",
-      "semanticSummaryHash": "sha256:c24f3bf2d0ada24a92bef51db65fdf3cf0cea57693e18bb5ece103a6a9000a8a"
+      "reviewer": "root",
+      "sourceHash": "sha256:a2482d5c7e44505c0703d7cb43ff424ac3a811897850ea9c6a4641b58b119f9d",
+      "semanticSummaryHash": "sha256:d531babe196412b70bfa4cf2521cbac82454953cdd0a1249f36927fe1ab5761a"
     },
     {
       "docId": "reference/security/safe-rendering",
@@ -902,9 +902,9 @@
       "docId": "reference/ui",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "codex-gpt-6-hoplight-ui-summary-review-20261019",
-      "sourceHash": "sha256:a0a109c0afd8d6bcb15fff0f3a0d3f53431582bd13c1de0401c0566bd6a3c57c",
-      "semanticSummaryHash": "sha256:085f0572af7ae13ffbef26655662c8f50aa794977f58154f1f055ea95fa9fc29"
+      "reviewer": "codex-independent-subagent",
+      "sourceHash": "sha256:65ddbf1d6ef259bdd42601f4e67643b3ee1eb679867e41d84291288535b11097",
+      "semanticSummaryHash": "sha256:087354b235284489947814609030c55101668d621604311620f87a3064b9cbbd"
     },
     {
       "docId": "reference/updates",

@@ -5,6 +5,8 @@
 uses. Optional remote listeners are separately enabled and gated. One engine, two shells - no format
 logic exists in the UI layer.
 
+Launchers identify this product using the explicit product field from `/api/version`; another app or a generic version server is not reused. A new bind is accepted only when its public per-server instance ID matches; this ID is independent of the private session bearer. Default launches search ports 8321-8330. Browser launchers open only the actual positively identified address within a shared twelve-second readiness deadline. The native desktop accepts `HOPLIGHT_PORT` as an isolated explicit port from 1024 to 65535; an occupied override fails rather than attaching to another session. Failed native creation is reported as a window failure, not a normal close; the owned Studio server remains available and opens its verified URL in the browser.
+
 ## Browser Studio
 
 The GitHub Pages build publishes the same React shell, discovered apps, setup steps, format
@@ -338,8 +340,8 @@ Empty studio = the locked first-run doors; populated = the browse room: deck chi
 per-kind counts, a proscenium stage presenting the active deck through a DROP-IN VIEW, and the
 continuous art-size dial. Opens on the setup wizard's `firstDeck`. Import (drop anywhere,
 plain-words receipts) lives here. Covers use `/api/studio/portrait` art when carried.
-When the deck row overflows on desktop, its themed horizontal scrollbar stays available for dragging
-to the remaining decks; at phone widths the chips wrap instead.
+When the deck row overflows on desktop, drag its horizontal scrollbar or use the mouse wheel
+to reach the remaining decks. At phone widths, the chips wrap.
 - **Damaged files stay visible**: the Library loads `/api/studio/inventory`, which returns healthy
   entities and damage records from one filesystem pass. When any safe-id JSON file fails closed, an
   expandable notice names the file and bounded reason,
@@ -349,8 +351,9 @@ to the remaining decks; at phone widths the chips wrap instead.
   a `DeckView` (`view-contract.ts`: label, icon, css, render(ctx)); `views/registry.ts` is the one
   stated seam (a browser bundle cannot glob), one import line per view. Shipped: `grid` (default,
   fluid auto-fill 2:3 cards), `showcase` (one card at a time: hero art, the card's own
-  tagline/description via `peek`, prev/next + thumb rail, stage in place), `list` (dense rows).
-  The toolbar derives from the registry; the library names no view. Every view renders two piece
+  tagline/description via `peek`, prev/next + thumb rail, stage in place), `list` (dense rows),
+  and `shelf`, with specialized shelves for regex sets and personas. The toolbar derives from the
+  registry and shows views that apply to the active deck. Every view renders two piece
   states from the context: `open` (a quiet "on the workbench" annotation) and `selected` (staged,
   accent ring + corner check).
 - **Multi-select is staging** (restored after the IDE rework dropped it): tapping a
