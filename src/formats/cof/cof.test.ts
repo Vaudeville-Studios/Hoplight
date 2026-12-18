@@ -12,6 +12,7 @@ import { COF_MIMETYPE, packCof, resolveDefaultPreset, sniffCof, type Rec } from 
 import { ulid } from "./fresh";
 import { characterAdapter as sillytavern } from "../sillytavern/index";
 import { loadFormats } from "../../core";
+import { CARD_ARCHIVE_BOUNDS, isArchiveLimitError } from "../../core/archive";
 import type { CanonicalCharacter } from "../../entities/character/schema";
 
 const sample = (name: string): Uint8Array =>
@@ -245,6 +246,26 @@ test("refuses a later major version and unsafe paths instead of half-reading the
   expect(() => adapter.toCanonical({ bytes: packCof({ ...manifest, cof: "2.0" }, {}) })).toThrow("cof:");
   expect(() => adapter.toCanonical({ bytes: packCof(manifest, { "../escape.txt": strToU8("x") }) })).toThrow("cof:");
   expect(() => adapter.toCanonical({ bytes: strToU8("not a zip") })).toThrow("cof:");
+});
+
+test("a file past the archive bounds is refused as such, not as an unreadable COF", () => {
+  // A long-lived character can carry thousands of entries (one per memory image or clip).
+  const extra: Record<string, Uint8Array> = {};
+  for (let n = 0; n < CARD_ARCHIVE_BOUNDS.maxEntries; n++) extra[`extensions/x-many/${n}.txt`] = strToU8("x");
+  const opened = unzipSync(richCof());
+  const manifest = json(opened["manifest.json"]);
+  const files: Record<string, Uint8Array> = { ...extra };
+  for (const [path, data] of Object.entries(opened)) if (path !== "mimetype" && path !== "manifest.json") files[path] = data;
+  const big = packCof(manifest, files);
+  expect(adapter.detect({ bytes: big })).toBe(1);
+  let thrown: unknown;
+  try {
+    adapter.toCanonical({ bytes: big });
+  } catch (error) {
+    thrown = error;
+  }
+  expect(isArchiveLimitError(thrown)).toBe(true);
+  expect((thrown as Error).message).toBe("archive has too many entries");
 });
 
 test("a character from another format exports as a valid one-card .cof", () => {

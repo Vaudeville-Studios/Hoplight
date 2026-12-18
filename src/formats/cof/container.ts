@@ -4,7 +4,7 @@
  * Reading follows the spec's minimal reader algorithm (docs/IMPLEMENTING.md section 4 in the COF repo).
  */
 import { zipSync, strToU8, strFromU8, type Zippable } from "fflate";
-import { CARD_ARCHIVE_BOUNDS, unzipBounded } from "../../core/archive";
+import { CARD_ARCHIVE_BOUNDS, isArchiveLimitError, unzipBounded } from "../../core/archive";
 
 export const COF_MIMETYPE = "application/vnd.cof.character+zip";
 export const MANIFEST_PATH = "manifest.json";
@@ -49,13 +49,18 @@ export interface OpenedCof {
   files: Record<string, Uint8Array>;
 }
 
-/** Open a .cof defensively. Returns null when the bytes are not a COF file this build can read. */
+/**
+ * Open a .cof defensively. Returns null when the bytes are not a COF file this build can read.
+ * A breach of the archive bounds is not swallowed: it is rethrown, so the caller reports "too many
+ * entries" or "exceeds safety limits" as for any other card container, not "not a COF file".
+ */
 export function openCof(bytes: Uint8Array | undefined): OpenedCof | null {
   if (!sniffCof(bytes) || !bytes) return null;
   let entries: Record<string, Uint8Array>;
   try {
     entries = unzipBounded(bytes, { bounds: CARD_ARCHIVE_BOUNDS });
-  } catch {
+  } catch (error) {
+    if (isArchiveLimitError(error) && error.message !== "archive could not be read safely") throw error;
     return null;
   }
   const manifestBytes = entries[MANIFEST_PATH];
