@@ -107,6 +107,8 @@ export interface ResolvedPreset {
   greeting?: string;
   /** language key the greeting was read under, so an edit goes back to the same entry */
   greetingLanguage?: string;
+  /** true when images of this character may be shown at all; see likenessAllowed */
+  likeness: boolean;
   /** true when the file's thumbnail may be shown for this preset; see thumbnailAllowed */
   thumbnail: boolean;
 }
@@ -164,7 +166,8 @@ export function resolveDefaultPreset(manifest: Rec): ResolvedPreset | null {
   }
   const [greetingLanguage, greeting] = presetGreeting(presets, presetId, personality?.language);
   const slots = presetSlots(presets, presetId);
-  const thumbnail = thumbnailAllowed(manifest, identity, elements, slots);
+  const likeness = likenessAllowed(manifest, identity);
+  const thumbnail = likeness && thumbnailAllowed(manifest, elements, slots);
   return {
     identityId,
     presetId,
@@ -172,6 +175,7 @@ export function resolveDefaultPreset(manifest: Rec): ResolvedPreset | null {
     personality,
     greeting,
     greetingLanguage,
+    likeness,
     thumbnail,
   };
 }
@@ -200,21 +204,28 @@ const hasString = (value: unknown, wanted: string): boolean =>
   (isRec(value) && Object.values(value).some((v) => hasString(v, wanted)));
 
 /**
- * Whether a reader may show the file's thumbnail for the preset it reads. Two rules of the format's
- * reader obligations: only images of the variants the preset applies are shown (the thumbnail is
- * derived from one of them, named by its asset's `source`), and a real person's image needs a
- * consent record whose scope covers it. `fictional` is the author's statement: absent or not a
- * boolean, the character is treated as a real person without consent.
+ * Whether a reader may show any image of this character. A reader obligation of the format: a real
+ * person's image needs a consent record whose scope covers it and that has not expired.
+ * `fictional` is the author's statement: absent or not a boolean, the character is treated as a real
+ * person without consent. An `expires` that is present but not a readable date fails closed.
  */
-function thumbnailAllowed(manifest: Rec, identity: Rec | undefined, elements: Rec, slots: Rec): boolean {
+function likenessAllowed(manifest: Rec, identity: Rec | undefined): boolean {
   const holder = identity && "fictional" in identity ? identity : manifest;
-  if (holder.fictional !== true) {
-    const rights = isRec(manifest.rights) ? manifest.rights : {};
-    const consent = isRec(identity?.consent) ? identity.consent : rights.consent;
-    const scope = isRec(consent) && Array.isArray(consent.scope) ? consent.scope : [];
-    const expires = isRec(consent) ? str(consent.expires) : undefined;
-    if (!scope.includes("likeness-image") || (expires !== undefined && Date.parse(expires) < Date.now())) return false;
-  }
+  if (holder.fictional === true) return true;
+  const rights = isRec(manifest.rights) ? manifest.rights : {};
+  const consent = isRec(identity?.consent) ? identity.consent : rights.consent;
+  if (!isRec(consent) || !Array.isArray(consent.scope) || !consent.scope.includes("likeness-image")) return false;
+  if (consent.expires == null) return true;
+  const until = typeof consent.expires === "string" ? Date.parse(consent.expires) : Number.NaN;
+  return until > Date.now();
+}
+
+/**
+ * Whether a reader may show the file's thumbnail for the preset it reads: only images of the variants
+ * the preset applies are shown, and the thumbnail is derived from one of them, named by its asset's
+ * `source`. The caller checks likenessAllowed first.
+ */
+function thumbnailAllowed(manifest: Rec, elements: Rec, slots: Rec): boolean {
   const assets = Array.isArray(manifest.assets) ? manifest.assets : [];
   const entry = assets.find((a) => isRec(a) && a.path === THUMBNAIL_PATH);
   const source = isRec(entry) ? str(entry.source) : undefined;
@@ -236,6 +247,8 @@ export function packCof(manifest: Rec | string, files: Record<string, Uint8Array
     [MANIFEST_PATH]: [strToU8(manifestText), { level: 6 }],
   };
   for (const [path, data] of Object.entries(files)) {
+    // The rule openCof reads by: no entry may escape the archive or replace the two reserved ones.
+    if (path === "mimetype" || path === MANIFEST_PATH || !SAFE_PATH.test(path)) throw new Error(`cof: unsafe entry path "${path}"`);
     const ext = path.split(".").pop()?.toLowerCase() ?? "";
     zip[path] = [data, { level: STORED_EXT.has(ext) ? 0 : 6 }];
   }

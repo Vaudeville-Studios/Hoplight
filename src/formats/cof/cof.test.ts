@@ -238,7 +238,40 @@ test("the thumbnail is shown only for the preset it depicts, and for a real pers
   expect(build((m) => { delete m.fictional; }).body.media.portrait).toBeUndefined();
   expect(build((m) => { m.fictional = false; m.rights = { consent: { scope: ["conversational-persona"] } }; }).body.media.portrait).toBeUndefined();
   expect(build((m) => { m.fictional = false; m.rights = { consent: { scope: ["likeness-image"], expires: "2020-01-01" } }; }).body.media.portrait).toBeUndefined();
+  // an expiry that is not a readable date does not count as "never expires"
+  expect(build((m) => { m.fictional = false; m.rights = { consent: { scope: ["likeness-image"], expires: "soon" } }; }).body.media.portrait).toBeUndefined();
+  expect(build((m) => { m.fictional = false; m.rights = { consent: { scope: ["likeness-image"], expires: 0 } }; }).body.media.portrait).toBeUndefined();
   expect(build((m) => { m.fictional = false; m.rights = { consent: { scope: ["likeness-image"] } }; }).body.media.portrait?.primary).toBe(true);
+});
+
+test("a card's own images follow the same consent rule as the thumbnail, and still export", () => {
+  const withImage = (change: (manifest: Rec) => void): Uint8Array => {
+    const manifest = json(unzipSync(richCof())["manifest.json"]);
+    change(manifest);
+    const c = card("Mira Voss") as Rec;
+    (c.data as Rec).assets = [{ type: "icon", name: "main", uri: "https://example.com/face.png", ext: "png" }];
+    return packCof(manifest, { "elements/personality/p1/card.json": strToU8(JSON.stringify(c)) });
+  };
+  expect(adapter.toCanonical({ bytes: withImage(() => {}) }).body.media.portrait?.ref).toBe("https://example.com/face.png");
+  const real = withImage((m) => { m.fictional = false; });
+  const entity = adapter.toCanonical({ bytes: real });
+  expect(entity.body.media.portrait).toBeUndefined();
+  // hidden on read, never dropped: an edit still writes the card's images back out
+  entity.body.identity.description = "Edited.";
+  const out = adapter.fromCanonical(entity) as { bytes: Uint8Array };
+  const written = json(unzipSync(out.bytes)["elements/personality/p1/card.json"]);
+  expect(((written.data as Rec).assets as Rec[])[0]?.uri).toBe("https://example.com/face.png");
+});
+
+test("writing refuses unsafe entry paths, the same rule reading uses", () => {
+  expect(() => packCof({}, { "../escape.txt": strToU8("x") })).toThrow("cof:");
+  expect(() => packCof({}, { "/abs.txt": strToU8("x") })).toThrow("cof:");
+  expect(() => packCof({}, { "manifest.json": strToU8("{}") })).toThrow("cof:");
+  expect(() => packCof({}, { mimetype: strToU8("x") })).toThrow("cof:");
+  // an escrow edited outside the adapter cannot smuggle a path into the export
+  const entity = adapter.toCanonical({ bytes: richCof() });
+  (entity.original!.cof!.unmapped as Rec & { files: Rec }).files["../escape.txt"] = "eA==";
+  expect(() => adapter.fromCanonical(entity)).toThrow("cof:");
 });
 
 test("refuses a later major version and unsafe paths instead of half-reading them", () => {

@@ -158,7 +158,8 @@ const adapter: CharacterAdapter = {
     let body: CharacterBody;
     if (card) {
       body = dataToBody(card.data);
-      body.media = assetsToMedia(card.data.assets);
+      // Hidden on read without consent, never dropped: the export clones the escrowed card.
+      body.media = resolved.likeness ? assetsToMedia(card.data.assets) : {};
     } else {
       const freeText = personality?.kind === "description";
       body = emptyBody(resolved.name, freeText ? personality.text : undefined);
