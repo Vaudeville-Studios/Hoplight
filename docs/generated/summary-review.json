@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03",
+  "generated": "2026-11-29",
   "count": 115,
   "pages": [
     {
@@ -902,9 +902,9 @@
       "docId": "reference/ui",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "root",
-      "sourceHash": "sha256:18a8253b3a043c912f5c3a0d93ab7ef8b650d4dd2cca9d5e787a7567bfb1b095",
-      "semanticSummaryHash": "sha256:0c094bf4add1a9e5917d574b2ea1fc48c511dac6aee4b4b9a87709f9b7e7d835"
+      "reviewer": "codex-independent-subagent",
+      "sourceHash": "sha256:65ddbf1d6ef259bdd42601f4e67643b3ee1eb679867e41d84291288535b11097",
+      "semanticSummaryHash": "sha256:087354b235284489947814609030c55101668d621604311620f87a3064b9cbbd"
     },
     {
       "docId": "reference/updates",

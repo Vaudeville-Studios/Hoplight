@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-03",
+  "generated": "2026-11-29",
   "targetChars": 90000,
   "totalPages": 115,
-  "totalSourceChars": 1063237,
+  "totalSourceChars": 1063481,
   "batches": [
     {
       "id": "batch-001",
@@ -966,7 +966,7 @@
     },
     {
       "id": "batch-013",
-      "sourceChars": 76913,
+      "sourceChars": 77157,
       "pages": [
         {
           "docId": "reference/security/untrusted-content",
@@ -981,7 +981,7 @@
           "sourcePath": "docs/reference/ui.md",
           "sidecarPath": "docs/summaries/reference/ui.json",
           "sectionCount": 22,
-          "sourceChars": 54472,
+          "sourceChars": 54716,
           "status": "APPROVED"
         },
         {

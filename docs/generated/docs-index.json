@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03",
+  "generated": "2026-11-29",
   "count": 115,
   "docs": [
     {
@@ -14281,11 +14281,11 @@
           "text": "The Library room (the shelves - deep browse)",
           "slug": "the-library-room-the-shelves---deep-browse",
           "level": 2,
-          "summary": "Library presents first-run doors when empty and, when populated, live per-kind deck counts, a drop-in proscenium view, portrait-backed covers, drop-anywhere import receipts, and the configured initial deck. It loads healthy summaries and damaged records together through one `/api/studio/inventory` filesystem pass and renders an expandable notice even when no readable pieces remain. The notice names each file and bounded reason, states that Hoplight did not change it, includes the local studio path when available, and offers manual restore-or-remove guidance. Grid, showcase, and list are DeckView modules behind the one browser registry seam; each receives consistent open and staged states. Tapping ordinary pieces toggles a staging set that survives deck switches, then sendMany moves the batch through one follow decision reporting the true newly opened count. Already-open pieces remain annotation-only, while the context menu preserves one-shot Send. A continuous, fail-closed 4-to-36rem art-size control updates CSS live and persists on release. View choice and size live in per-user Library preferences.",
+          "summary": "Library presents first-run doors when empty and, when populated, live per-kind deck counts, a drop-in proscenium view, portrait-backed covers, drop-anywhere import receipts, and the configured initial deck. An overflowing desktop deck row supports scrollbar dragging and mouse-wheel navigation. Phone-width chips wrap. It loads healthy summaries and damaged records together through one `/api/studio/inventory` filesystem pass and renders an expandable notice even when no readable pieces remain. The notice names each file and bounded reason, states that Hoplight did not change it, includes the local studio path when available, and offers manual restore-or-remove guidance. The shared deck-view registry exposes grid, showcase, list, and shelf, with specialized shelves for regex sets and personas. Views receive the same open and staged states. Tapping ordinary pieces toggles a staging set that survives deck switches, then sendMany moves the batch through one follow decision reporting the true newly opened count. Already-open pieces remain annotation-only, while the context menu preserves one-shot Send. A continuous, fail-closed 4-to-36rem art-size control updates CSS live and persists on release. View choice and size live in per-user Library preferences.",
           "topics": [
             "empty and populated Library",
             "damaged file notice",
-            "drop-in grid showcase and list views",
+            "drop-in deck views and specialized shelves",
             "persistent multi-select staging",
             "sendMany follow dialog",
             "open-piece annotation",
