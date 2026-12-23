@@ -340,6 +340,8 @@ Empty studio = the locked first-run doors; populated = the browse room: deck chi
 per-kind counts, a proscenium stage presenting the active deck through a DROP-IN VIEW, and the
 continuous art-size dial. Opens on the setup wizard's `firstDeck`. Import (drop anywhere,
 plain-words receipts) lives here. Covers use `/api/studio/portrait` art when carried.
+When the deck row overflows on desktop, drag its horizontal scrollbar or use the mouse wheel
+to reach the remaining decks. At phone widths, the chips wrap.
 - **Damaged files stay visible**: the Library loads `/api/studio/inventory`, which returns healthy
   entities and damage records from one filesystem pass. When any safe-id JSON file fails closed, an
   expandable notice names the file and bounded reason,
@@ -349,8 +351,9 @@ plain-words receipts) lives here. Covers use `/api/studio/portrait` art when car
   a `DeckView` (`view-contract.ts`: label, icon, css, render(ctx)); `views/registry.ts` is the one
   stated seam (a browser bundle cannot glob), one import line per view. Shipped: `grid` (default,
   fluid auto-fill 2:3 cards), `showcase` (one card at a time: hero art, the card's own
-  tagline/description via `peek`, prev/next + thumb rail, stage in place), `list` (dense rows).
-  The toolbar derives from the registry; the library names no view. Every view renders two piece
+  tagline/description via `peek`, prev/next + thumb rail, stage in place), `list` (dense rows),
+  and `shelf`, with specialized shelves for regex sets and personas. The toolbar derives from the
+  registry and shows views that apply to the active deck. Every view renders two piece
   states from the context: `open` (a quiet "on the workbench" annotation) and `selected` (staged,
   accent ring + corner check).
 - **Multi-select is staging** (restored after the IDE rework dropped it): tapping a

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/ui",
   "sourcePath": "docs/reference/ui.md",
-  "sourceHash": "sha256:18a8253b3a043c912f5c3a0d93ab7ef8b650d4dd2cca9d5e787a7567bfb1b095",
-  "semanticSummaryHash": "sha256:0c094bf4add1a9e5917d574b2ea1fc48c511dac6aee4b4b9a87709f9b7e7d835",
+  "sourceHash": "sha256:65ddbf1d6ef259bdd42601f4e67643b3ee1eb679867e41d84291288535b11097",
+  "semanticSummaryHash": "sha256:087354b235284489947814609030c55101668d621604311620f87a3064b9cbbd",
   "verdict": "APPROVE",
-  "reviewer": "root",
-  "notes": "Root independently reviewed exact current source and summary against product and instance ownership, explicit helper Enable, native fallback and waived visual verification; approved the reviewed hash pair.",
-  "reviewedAt": "2026-11-01T03:57:40.265Z"
+  "reviewer": "codex-independent-subagent",
+  "notes": "Independent source review: the current page and Library implementation agree after adding the generic and specialized shelf views. Existing unit tests cover wheel math, damage notice rendering, selection primitives, and size clamping; I read but did not run them or independently observe the live UI. The sendMany follow-count path is source-reviewed, not independently test- or live-proven.",
+  "reviewedAt": "2026-11-29T04:33:46.220Z"
 }
