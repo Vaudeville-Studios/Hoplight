@@ -1173,10 +1173,10 @@
       "path": "docs/FORMAT-SUPPORT.md",
       "title": "Format support matrix",
       "audience": "dev",
-      "summary": "Auto-generated from live adapters (`bun run scripts/format-matrix.ts`). Canonical schema version: **1**. Generated: 2026-09-13.",
+      "summary": "Auto-generated from live adapters (`bun run scripts/format-matrix.ts`). Canonical schema version: **1**. Generated: 2026-11-20.",
       "tags": [],
       "related": [],
-      "semanticSummary": "Auto-generated format support matrix from the live adapter registry, grouped by canonical content kind with adapter id, output extensions, and human label. It documents CLI listing, inspection, conversion, and validation, with SillyTavern CCv3 as the default portable character shape for thin hosts. The current registry has nine character, six lorebook, four persona, four preset, five regex-set, and one quick-reply adapter. The quick-reply row is SillyTavern's version 2 qrList JSON format and promises semantic JSON preservation, not byte identity. Sprite packs and HTML documents remain canonical studio kinds with no foreign format adapters; HTML documents are intentionally canonical-only drawings. Notes explain content-sniff detection, fixture-proven same-format round trips, honest cross-format loss reporting, and sample locations. Because the page is generated, counts and rows change only with the registry.",
+      "semanticSummary": "Auto-generated format support matrix from the live adapter registry (canonical schema version 1), grouped by content kind with adapter id, output extensions, and label. It documents CLI listing, inspection, conversion, and validation, with SillyTavern CCv3 as the default portable character shape for thin hosts. The registry has ten character, six lorebook, four persona, four preset, five regex-set, and one quick-reply adapter. Sprite packs and HTML documents have no format adapters yet. Notes explain content-sniff detection, fixture-proven same-format round trips, honest cross-format loss reporting, and sample locations. Because the page is generated, counts and rows change only with the registry.",
       "topics": [
         "format support matrix",
         "live adapter registry",
@@ -1206,17 +1206,17 @@
           "children": []
         },
         {
-          "text": "Characters (9)",
-          "slug": "characters-9",
+          "text": "Characters (10)",
+          "slug": "characters-10",
           "level": 2,
-          "summary": "Nine character adapters. agnai writes .json for Agnai Agnaistic. backyard writes .json for Backyard.ai or Faraday legacy json. byaf writes .byaf Backyard archives. lumiverse writes .json and .charx for ST plus modules. pygmalion writes .json and .png flat character. risu writes .charx zip with card.json and assets. rolecall writes .json for RoleCall v3 png or json cards. sillytavern writes .json for SillyTavern CCv2 and v3 png or json. vaud-json writes .json as Hoplight native. All are kind character.",
+          "summary": "Ten character adapters. agnai writes .json for Agnai Agnaistic. backyard writes .json for Backyard.ai or Faraday legacy json. byaf writes .byaf Backyard archives. cof writes .cof COF character files. lumiverse writes .json and .charx for ST plus modules. pygmalion writes .json and .png flat character. risu writes .charx zip with card.json and assets. rolecall writes .json for RoleCall v3 png or json cards. sillytavern writes .json for SillyTavern CCv2 and v3 png or json. vaud-json writes .json as Hoplight native.",
           "topics": [
-            "agnai backyard byaf",
+            "agnai backyard byaf cof",
             "lumiverse pygmalion risu",
             "rolecall sillytavern",
             "vaud-json native",
-            "character adapters nine",
-            "charx png json"
+            "character adapters ten",
+            "charx png json cof"
           ],
           "children": []
         },
@@ -1294,12 +1294,11 @@
           "text": "Htmldocs (0)",
           "slug": "htmldocs-0",
           "level": 2,
-          "summary": "Drawings list zero format adapters, and unlike the other empty kinds that is by design rather than pending work. An htmldoc is an HTML document the agent authors and the studio keeps as a piece so it can be named, grouped, duplicated and deleted like anything else; it is canonical-only and there is no foreign app to import one from or export one to. The kind exists for storage and for the HTML View tab, which draws it with scripts and network access off. If a platform ever ships a comparable saved-page format, an adapter belongs here.",
+          "summary": "The Htmldocs table lists zero adapters. Its single row has no adapter id and no written extension, gives the kind as htmldoc, and its label says the studio edits this kind but no import or export format exists for it yet. Like every table on this page, it is generated from the live adapter registry.",
           "topics": [
-            "drawings empty by design",
-            "htmldoc canonical only",
-            "no foreign saved-page format",
-            "HTML View draws it sealed"
+            "htmldoc",
+            "no adapters yet",
+            "studio-only kind"
           ],
           "children": []
         },
@@ -1307,12 +1306,10 @@
           "text": "Quick replies (1)",
           "slug": "quick-replies-1",
           "level": 2,
-          "summary": "The live matrix lists one quick-reply adapter. sillytavern-quickreply reads and writes JSON files for SillyTavern Quick Reply sets, using the version 2 qrList container. It is a dedicated quickreply adapter rather than a character, preset, or regex reader, and its declared output extension is JSON. The matrix derives this row from the registered adapter, so the section count, id, kind, writable extension, and descriptive label change only when the runtime registry changes.",
+          "summary": "The Quick replies table lists one adapter. Its id is sillytavern-quickreply, its kind is quickreply, it writes .json files, and its label is SillyTavern quick-reply set. Like every table on this page, the row is generated from the live adapter registry, so it changes only when that registry changes.",
           "topics": [
             "sillytavern-quickreply",
-            "qrList version 2 wire",
-            "escrowed switches",
-            "preset quickReplyRefs"
+            "quickreply json"
           ],
           "children": []
         },

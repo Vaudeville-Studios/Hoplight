@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "FORMAT-SUPPORT",
   "sourcePath": "docs/FORMAT-SUPPORT.md",
-  "sourceHash": "sha256:1f9cf3029a9d6ae4c232317f795a387bc2fce8eb7fcdce6fb726f8b133da5817",
-  "semanticSummaryHash": "sha256:d43da270cef8e6f102e05f3d90752887b85a2360b9fbb8b229da533f0399802b",
+  "sourceHash": "sha256:48d84abfb647d7b20f9d974f52f8fcd6a1f7b76e52cc5c5026968b733ddf1fe4",
+  "semanticSummaryHash": "sha256:58d9a87c36d965d2579c08a9e32915f2e736b67e84d8c624529405602a2b5945",
   "verdict": "APPROVE",
-  "reviewer": "review_current_release_tranche",
-  "notes": "Matrix and summary accurately enumerate the live adapter registry, including one SillyTavern quick-reply adapter with semantic JSON preservation, plus canonical-only pack and HTML-document kinds.",
-  "reviewedAt": "2026-09-13T02:07:50.329Z"
+  "reviewer": "independent-sonnet-reviewer",
+  "notes": "Checked every section against the page: adapter counts, ids, extensions, default portable shape, notes and sample folders match, and the previously unsupported claims are gone.",
+  "reviewedAt": "2026-12-23T10:43:48.233Z"
 }
