@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-12-23",
   "targetChars": 90000,
   "totalPages": 115,
-  "totalSourceChars": 1063481,
+  "totalSourceChars": 1064061,
   "batches": [
     {
       "id": "batch-001",
@@ -438,7 +438,7 @@
     },
     {
       "id": "batch-005",
-      "sourceChars": 78891,
+      "sourceChars": 79471,
       "pages": [
         {
           "docId": "reference/concepts/regex-engine",
@@ -469,7 +469,7 @@
           "sourcePath": "docs/reference/entities/character.md",
           "sidecarPath": "docs/summaries/reference/entities/character.json",
           "sectionCount": 26,
-          "sourceChars": 21870,
+          "sourceChars": 22450,
           "status": "APPROVED"
         },
         {
