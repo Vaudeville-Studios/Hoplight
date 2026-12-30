@@ -24,7 +24,7 @@ export interface ReadFile {
 }
 
 /** Extensions any adapter could possibly eat; everything else is triaged out before the wire. */
-const CANDIDATE_EXTENSIONS = new Set(["json", "png", "charx", "risum"]);
+const CANDIDATE_EXTENSIONS = new Set(["json", "png", "charx", "risum", "cof"]);
 const TRIAGE_MAX_BYTES = 64 * 1024 * 1024;
 
 const extOf = (name: string): string => {
