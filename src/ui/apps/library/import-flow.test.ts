@@ -78,6 +78,7 @@ describe("triageFiles: an ST backups folder sorts itself before the wire", () =>
       new File([""], "portrait.png"),
       new File([""], "pack.charx"),
       new File([""], "set.risum"),
+      new File([""], "clara.cof"),
       new File([""], "chat 1.jsonl"),
       new File([""], "chat 2.jsonl"),
       new File([""], "theme.css"),
@@ -86,7 +87,7 @@ describe("triageFiles: an ST backups folder sorts itself before the wire", () =>
     const big = new File([""], "huge.json");
     Object.defineProperty(big, "size", { value: 65 * 1024 * 1024 });
     const { candidates, skipped } = triageFiles([...files, big]);
-    expect(candidates.map((f) => f.name)).toEqual(["card.json", "portrait.png", "pack.charx", "set.risum"]);
+    expect(candidates.map((f) => f.name)).toEqual(["card.json", "portrait.png", "pack.charx", "set.risum", "clara.cof"]);
     const reasons = new Map(skipped.map((s) => [s.filename, s.result.error]));
     expect(reasons.get("chat 1.jsonl")).toContain("chat log");
     expect(reasons.get("theme.css")).toContain(".css");
